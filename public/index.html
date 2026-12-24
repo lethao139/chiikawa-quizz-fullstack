@@ -1111,8 +1111,14 @@
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.nav === page);
         });
-        if (page === 'leaderboard') renderLeaderboard();
-        if (page === 'history') renderHistory();
+        if (page === 'leaderboard') {
+          renderLeaderboard();
+          syncData().then(() => renderLeaderboard());
+        }
+        if (page === 'history') {
+          renderHistory();
+          syncData().then(() => renderHistory());
+        }
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -1751,7 +1757,6 @@ ${text}`
           saveDb();
         }
       }
-
       function renderSessionFooter() {
         const total = state.sessionDeck.questions.length;
         document.getElementById('sessionCounterText').textContent =
@@ -2222,9 +2227,14 @@ ${text}`
           </div>
         `;
         document.getElementById('resRetryBtn').addEventListener('click', () => openSession(state.sessionDeck));
-        document.getElementById('resLbBtn').addEventListener('click', () => { closeSession(); navigate('leaderboard'); });
-        document.getElementById('resHomeBtn').addEventListener('click', () => { closeSession(); navigate('home'); });
-      }
+        document.getElementById('resLbBtn').addEventListener('click', async () => {
+          await closeSession();
+          navigate('leaderboard');
+        });
+        document.getElementById('resHomeBtn').addEventListener('click', async () => {
+          await closeSession();
+          navigate('home');
+        });
 
       // ---- Dynamic Share Link Check ----
       async function checkShareRoute() {
