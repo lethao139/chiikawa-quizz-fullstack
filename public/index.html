@@ -1581,7 +1581,7 @@ ${text}`
           parts.push({ inlineData: { mimeType: img.mime || 'image/jpeg', data: img.base64 } });
         }
 
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1632,7 +1632,7 @@ ${text}`
               })
             });
             newDeck = res.quiz;
-            engine = res.engine || 'Backend Gemini 2.5 Flash';
+            engine = res.engine || 'Backend Gemini 3.5-flash-lite';
           } else {
             let gemKey = '';
             try { gemKey = localStorage.getItem(GEMINI_KEY) || ''; } catch {}
@@ -1645,7 +1645,7 @@ ${text}`
                 deckTitle = titleInput || g.title || deckTitle;
                 deckTopic = g.topic || deckTopic;
                 questions = Array.isArray(g.questions) ? g.questions : [];
-                engine = 'Gemini 2.5 Flash (Đọc ảnh & text)';
+                engine = 'Gemini 3.5 Flash (Đọc ảnh & text)';
               } catch (e) {
                 toast('Gemini API lỗi, chuyển sang bộ tạo nội bộ: ' + e.message, 'info');
                 questions = synthesizeQuestionsUnlimited(text, state.aiImages, videoUrl, state.aiVideoFile, targetCount, deepDetail);
